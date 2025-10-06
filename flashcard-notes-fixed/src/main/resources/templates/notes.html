@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <title>Flashcard Notes</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div class="container">
+    <h2>Your Flashcards</h2>
+    <form th:action="@{/notes/add}" method="post">
+        <input type="text" name="question" placeholder="Question" required/>
+        <input type="text" name="answer" placeholder="Answer" required/>
+        <button type="submit">Add Note</button>
+    </form>
+    <ul>
+        <li th:each="note : ${notes}">
+            <b th:text="${note.question}"></b>: <span th:text="${note.answer}"></span>
+            <form th:action="@{/notes/delete/{id}(id=${note.id})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    </ul>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+</body>
+</html>
